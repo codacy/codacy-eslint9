@@ -9,9 +9,8 @@ COPY --chown=docker:docker --chmod=0777 workspaces workspaces
 COPY --chown=docker:docker --chmod=0644 package.json package-lock.json tsconfig.json register.js ./
 COPY --chown=docker:docker --chmod=0555 entrypoint.sh entrypoint.sh
 
-# Install packages to root and workspaces
-RUN npm install --ignore-scripts \
-    npm install --ignore-scripts --workspaces
+# Install packages to root and workspaces (a root install covers every workspace)
+RUN npm install --ignore-scripts
 
 # Generate documentation
 RUN npm start -w docs-generator \
