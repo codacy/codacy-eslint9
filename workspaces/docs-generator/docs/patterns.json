@@ -1677,7 +1677,7 @@
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "no-undef-init",
@@ -4099,7 +4099,7 @@
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_ban-ts-comment",
@@ -4258,14 +4258,14 @@
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-base-to-string",
       "level": "Warning",
       "category": "BestPractice",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-confusing-non-null-assertion",
@@ -4363,21 +4363,21 @@
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-for-in-array",
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-implied-eval",
       "level": "Warning",
       "category": "BestPractice",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-import-type-side-effects",
@@ -4484,14 +4484,14 @@
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-misused-spread",
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-mixed-enums",
@@ -4596,7 +4596,7 @@
       "level": "Warning",
       "category": "BestPractice",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_no-unnecessary-parameter-property-assignment",
@@ -4834,7 +4834,7 @@
       "level": "Warning",
       "category": "BestPractice",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_prefer-for-of",
@@ -4953,7 +4953,7 @@
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_require-array-sort-compare",
@@ -4967,21 +4967,21 @@
       "level": "Warning",
       "category": "BestPractice",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_restrict-plus-operands",
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_restrict-template-expressions",
       "level": "Error",
       "category": "ErrorProne",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "@typescript-eslint_return-await",
@@ -17392,7 +17392,7 @@
       "subcategory": "CommandInjection",
       "scanType": "SAST",
       "parameters": [],
-      "enabled": true
+      "enabled": false
     },
     {
       "patternId": "security_detect-new-buffer",
