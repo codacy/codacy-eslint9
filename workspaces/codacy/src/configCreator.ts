@@ -135,8 +135,19 @@ async function generateEslintOptions(
     
 
 
+    const [tsdocPatterns, nonTsdocPatterns] = partition(
+      patterns, (p: Pattern) => p.patternId === "tsdoc_syntax"
+    );
+
+    if (tsdocPatterns.length) {
+      options.overrideConfig?.push({
+        files: ["**/*.{ts,tsx,mts,cts}"],
+        rules: convertPatternsToEslintRules(tsdocPatterns)
+      });
+    }
+
     const [storybookPatterns, otherPatterns] = partition(
-      patterns, (p: Pattern) =>
+      nonTsdocPatterns, (p: Pattern) =>
       p.patternId.startsWith("storybook") || false
     )
 

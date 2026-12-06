@@ -20712,6 +20712,13 @@
       "enabled": false
     },
     {
+      "patternId": "tsdoc_syntax",
+      "level": "Error",
+      "category": "ErrorProne",
+      "parameters": [],
+      "enabled": false
+    },
+    {
       "patternId": "unicorn_better-dom-traversing",
       "level": "Warning",
       "category": "BestPractice",

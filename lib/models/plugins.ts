@@ -72,6 +72,7 @@ const packageNames: string[] = [
   "eslint-plugin-tailwindcss",
   "eslint-plugin-test-selectors",
   "eslint-plugin-testing-library",
+  "eslint-plugin-tsdoc",
   "eslint-plugin-unicorn",
   "eslint-plugin-unused-imports",
   "eslint-plugin-vue",

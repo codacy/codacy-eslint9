@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="4.3">
+    <file name="example.ts">
+        <error source="tsdoc_syntax" line="7" message="tsdoc-undefined-tag: The TSDoc tag &quot;@unregisteredTag&quot; is not defined in this configuration" severity="error" />
+    </file>
+</checkstyle>

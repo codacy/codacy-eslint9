@@ -2744,6 +2744,7 @@
   <module name="testing-library_prefer-user-event" />
   <module name="testing-library_prefer-user-event-setup" />
   <module name="testing-library_render-result-naming-convention" />
+  <module name="tsdoc_syntax" />
   <module name="unicorn_better-dom-traversing" />
   <module name="unicorn_catch-error-name" />
   <module name="unicorn_consistent-assert" />
