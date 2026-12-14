@@ -6,7 +6,7 @@ RUN adduser -u 2004 -D docker
 
 COPY --chown=docker:docker --chmod=0777 lib lib
 COPY --chown=docker:docker --chmod=0777 workspaces workspaces
-COPY --chown=docker:docker --chmod=0644 package.json package-lock.json tsconfig.json register.js compute-heap.mjs memory-watchdog.cjs ./
+COPY --chown=docker:docker --chmod=0644 package.json package-lock.json tsconfig.json register.js compute-heap.mjs memory-watchdog.cjs run-engine.mjs ./
 COPY --chown=docker:docker --chmod=0555 entrypoint.sh entrypoint.sh
 
 # Install packages to root and workspaces (a root install covers every workspace)
