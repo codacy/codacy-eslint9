@@ -1,7 +1,8 @@
 #!/bin/sh
-max_ram=4294967296
-max_ram=$((max_ram / 1024 / 1024))
-old_space_size=$((max_ram - 356))
+
+read -r HEAP_MB SEMI_MB <<HEAP
+$(node /app/compute-heap.mjs)
+HEAP
 
 export TS_NODE_PROJECT=/app/workspaces/codacy/tsconfig.json
-exec node --max-old-space-size="$old_space_size" --max-semi-space-size=16 --gc_interval=100 --v8-pool-size=0 --use-largepages=silent --import=/app/register.js /app/workspaces/codacy/src/index.ts
+exec node --max-old-space-size="${HEAP_MB}" --max-semi-space-size="${SEMI_MB}" --gc_interval=100 --v8-pool-size=0 --use-largepages=silent --require=/app/memory-watchdog.cjs --import=/app/register.js /app/workspaces/codacy/src/index.ts
