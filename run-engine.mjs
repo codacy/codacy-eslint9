@@ -13,6 +13,10 @@ const OUT_OF_MEMORY_SIGNALS = new Set(["SIGABRT", "SIGKILL"]);
 // codacy-eslint's engineExitCode.ts.
 const engine = spawn(process.execPath, process.argv.slice(2), { stdio: "inherit" });
 
+for (const signal of ["SIGTERM", "SIGINT"]) {
+  process.on(signal, () => engine.kill(signal));
+}
+
 engine.on("exit", (code, signal) => {
   if (code !== null) process.exit(code);
   process.stderr.write(`ESLint engine was killed by ${signal}\n`);
