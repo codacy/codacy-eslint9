@@ -20507,6 +20507,13 @@
   },
   {
     "parameters": [],
+    "patternId": "tsdoc_syntax",
+    "title": "Tsdoc: Syntax",
+    "description": "Validates that TypeScript documentation comments conform to the TSDoc standard",
+    "timeToFix": 5
+  },
+  {
+    "parameters": [],
     "patternId": "unicorn_better-dom-traversing",
     "title": "Unicorn: Better dom traversing",
     "description": "Prefer better DOM traversal APIs.",
