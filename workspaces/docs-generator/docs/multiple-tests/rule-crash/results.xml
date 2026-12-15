@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="4.3">
+    <file name="rule-crash-normal.js">
+        <error source="no-unused-vars" line="1" message="'unused' is assigned a value but never used." severity="error" />
+    </file>
+    <file name="rule-crash.js">
+        <error message="You have used a rule which requires type information, but don't have parserOptions set to generate type information for this file. See https://typescript-eslint.io/getting-started/typed-linting for enabling linting with type information.&#10;Parser: typescript-eslint/parser&#10;Occurred while linting /src/rule-crash.js:3&#10;Rule: &quot;n/no-sync&quot;" />
+    </file>
+</checkstyle>

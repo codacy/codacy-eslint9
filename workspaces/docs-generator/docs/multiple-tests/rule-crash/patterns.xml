@@ -1,0 +1,4 @@
+<module name="root">
+    <module name="n_no-sync" />
+    <module name="no-unused-vars" />
+</module>
