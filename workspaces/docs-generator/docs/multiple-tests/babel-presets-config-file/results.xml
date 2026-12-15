@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<checkstyle version="4.3">
+    <file name="babel-presets-config-file.jsx">
+        <error source="eqeqeq" line="2" message="Expected '===' and instead saw '=='." severity="warning" />
+    </file>
+</checkstyle>
