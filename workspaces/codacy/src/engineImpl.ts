@@ -20,11 +20,35 @@ export const engineImpl: Engine = async function (
     codacyrc
   );
 
-  const eslint = new TSESLint.FlatESLint(options);
-
-  const results = await lintFiles(eslint, files);
+  const results = await lintTurningOffMissingRules(options, (eslint) => lintFiles(eslint, files));
 
   return results.map((r) => r.relativeTo(srcDirPath));
+}
+
+export async function lintTurningOffMissingRules (
+  options: TSESLint.FlatESLint.ESLintOptions,
+  lint: (eslint: TSESLint.FlatESLint) => Promise<ToolResult[]>
+): Promise<ToolResult[]> {
+  const rulesTurnedOff: Record<string, "off"> = {};
+  for (;;) {
+    try {
+      const overrideConfig = Object.keys(rulesTurnedOff).length
+        ? [...[options.overrideConfig ?? []].flat(), { rules: rulesTurnedOff }]
+        : options.overrideConfig;
+      return await lint(new TSESLint.FlatESLint({ ...options, overrideConfig }));
+    } catch (error) {
+      const missingRule = missingRuleOf(error);
+      if (typeof options.overrideConfigFile !== "string" || !missingRule || rulesTurnedOff[missingRule]) throw error;
+
+      console.error(`engine: rule "${missingRule}" is not available, linting without it`);
+      rulesTurnedOff[missingRule] = "off";
+    }
+  }
+}
+
+function missingRuleOf (error: unknown): string | undefined {
+  if (!(error instanceof Error)) return undefined;
+  return /Key "rules": Key "([^"]+)": (?:Could not find |Rule "[^"]+" was removed)/.exec(error.message)?.[1];
 }
 
 async function lintFiles (eslint: TSESLint.FlatESLint, files: string[]): Promise<ToolResult[]> {
